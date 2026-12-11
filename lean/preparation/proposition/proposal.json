@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $w$ with $0\\le w\\le d$, let $D_w$ be the complex dimension of the weight space in $S_d$ on which every $\\operatorname{diag}(t_0,t_1)$ with $t_0,t_1\\in\\mathbb C^\\times$ acts as multiplication by $t_0^w t_1^{d-w}$ under the natural tensor action.",
+      "id": "length-and-weights",
+      "lean_fragment": "  ∀ d : ℕ, 0 < d → ∀ w : ℕ, w ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $d$, let $A_0$ and $A_1$ range freely over the complex $2\\times 2$ matrices. Define $\\phi_d(A_0,A_1)$ in the standard basis of $(\\mathbb C^2)^{\\otimes d}$ by the trace coordinates below.\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n  = \\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$",
+      "id": "ordered-trace-parametrization",
+      "lean_fragment": "    let weightWords := { i : Fin d → Fin 2 // (List.ofFn i).count 0 = w }\n    let traceCoordinates (A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ)\n        (i : weightWords) : ℂ :=\n      ((List.ofFn fun k : Fin d => A (i.val k)).prod).trace",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{uMPS}(2,2,d)$ be the Zariski closure of the image of $\\phi_d$, and let $S_d$ be its complex linear span. For each integer $w$ with $0\\le w\\le d$, let $D_w$ be the complex dimension of the weight space in $S_d$ on which every $\\operatorname{diag}(t_0,t_1)$ with $t_0,t_1\\in\\mathbb C^\\times$ acts as multiplication by $t_0^w t_1^{d-w}$ under the natural tensor action.\n\nProve the following formula for every $d\\ge 1$ and every $0\\le w\\le\\lfloor d/2\\rfloor$, where $v$ is the nonnegative integer specified in each case.",
+      "id": "weight-space-dimension",
+      "lean_fragment": "(Module.finrank ℂ (Submodule.span ℂ (Set.range traceCoordinates)) : ℚ) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1+\\dfrac{d(v-1)v}{2}-\\dfrac{2(v-1)v(2v-1)}{3}\n  +v\\left\\lfloor\\dfrac d2\\right\\rfloor-2v^2+v,\n  & w=2v,",
+      "id": "even-weight-formula",
+      "lean_fragment": "      if smallerWeight % 2 = 0 then\n        1 + length * (v - 1) * v / 2 - 2 * (v - 1) * v * (2 * v - 1) / 3 +\n          v * halfLength - 2 * v ^ 2 + v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1+\\dfrac{dv(v+1)}{2}-\\dfrac{2v(v+1)(2v+1)}{3},\n  & w=2v+1.\n\\end{cases}",
+      "id": "odd-weight-formula",
+      "lean_fragment": "      else\n        1 + length * v * (v + 1) / 2 - 2 * v * (v + 1) * (2 * v + 1) / 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\lfloor d/2\\rfloor<w\\le d$, use $D_w=D_{d-w}$, the symmetry that exchanges the two basis vectors.",
+      "id": "exchange-symmetry",
+      "lean_fragment": "    let smallerWeight := min w (d - w)\n    let v : ℚ := ((smallerWeight / 2 : ℕ) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f986506c0c4e32152bb675415aecb9aafca80dbe",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the weight spaces through restricted ordered trace tensors and records the even and odd dimension formulas for every positive length.",
+      "credit": "Claudia De Lazzari, Harshit J. Motwani, and Tim Seynnaeve proposed Conjecture 3.7, tabulated the computed dimensions, and proved the first four weights in the lower half. Trureturing established a trace-coordinate basis at each total length and proved the separate total-dimension conjecture.",
+      "motivation": "The dimension at each weight determines the character of the tensor span and counts the independent trace coordinates for each pair of letter counts.",
+      "statement": "For every positive integer $d$, let $A_0$ and $A_1$ range freely over the complex $2\\times 2$ matrices. Define $\\phi_d(A_0,A_1)$ in the standard basis of $(\\mathbb C^2)^{\\otimes d}$ by the trace coordinates below.\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n  = \\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$\n\nLet $\\mathrm{uMPS}(2,2,d)$ be the Zariski closure of the image of $\\phi_d$, and let $S_d$ be its complex linear span. For each integer $w$ with $0\\le w\\le d$, let $D_w$ be the complex dimension of the weight space in $S_d$ on which every $\\operatorname{diag}(t_0,t_1)$ with $t_0,t_1\\in\\mathbb C^\\times$ acts as multiplication by $t_0^w t_1^{d-w}$ under the natural tensor action.\n\nProve the following formula for every $d\\ge 1$ and every $0\\le w\\le\\lfloor d/2\\rfloor$, where $v$ is the nonnegative integer specified in each case.\n\n$$\nD_w =\n\\begin{cases}\n1+\\dfrac{d(v-1)v}{2}-\\dfrac{2(v-1)v(2v-1)}{3}\n  +v\\left\\lfloor\\dfrac d2\\right\\rfloor-2v^2+v,\n  & w=2v,\\\\[6pt]\n1+\\dfrac{dv(v+1)}{2}-\\dfrac{2v(v+1)(2v+1)}{3},\n  & w=2v+1.\n\\end{cases}\n$$\n\nFor $\\lfloor d/2\\rfloor<w\\le d$, use $D_w=D_{d-w}$, the symmetry that exchanges the two basis vectors.",
+      "title": "Weight dimensions of binary bond-two uniform matrix product states"
+    },
+    "zh": {
+      "contribution": "目标把权空间表示为限制坐标后的有序迹张量的张成，并陈述适用于每个正长度的奇权与偶权维数公式。",
+      "credit": "Claudia De Lazzari、Harshit J. Motwani 与 Tim Seynnaeve 提出猜想 3.7，给出计算表，并证明下半权区间的前四个权。Trureturing 建立逐长度的迹坐标基，并证明另列的总维数猜想。",
+      "motivation": "逐个权确定维数即可确定张成空间的表示特征标，并可计算每种字母计数下线性独立的迹坐标数。",
+      "statement": "对每个正整数 $d$，令 $A_0$ 与 $A_1$ 任意遍历复 $2\\times 2$ 矩阵。在 $(\\mathbb C^2)^{\\otimes d}$ 的标准基下，按下列迹坐标定义 $\\phi_d(A_0,A_1)$。\n\n$$\n\\phi_d(A_0,A_1)_{(i_1,\\ldots,i_d)}\n  = \\operatorname{tr}(A_{i_1}\\cdots A_{i_d}),\n\\qquad (i_1,\\ldots,i_d)\\in\\{0,1\\}^d.\n$$\n\n令 $\\mathrm{uMPS}(2,2,d)$ 为 $\\phi_d$ 的像的 Zariski 闭包，并记 $S_d$ 为它的复线性张成。对每个满足 $0\\le w\\le d$ 的整数 $w$，以 $D_w$ 表示 $S_d$ 中权空间的复维数。在自然张量作用下，对任意 $t_0,t_1\\in\\mathbb C^\\times$，$\\operatorname{diag}(t_0,t_1)$ 对该权空间的作用都是乘以 $t_0^w t_1^{d-w}$。\n\n证明对所有 $d\\ge 1$ 和 $0\\le w\\le\\lfloor d/2\\rfloor$ 均有下式，其中 $v$ 为各分支所指定的非负整数。\n\n$$\nD_w =\n\\begin{cases}\n1+\\dfrac{d(v-1)v}{2}-\\dfrac{2(v-1)v(2v-1)}{3}\n  +v\\left\\lfloor\\dfrac d2\\right\\rfloor-2v^2+v,\n  & w=2v,\\\\[6pt]\n1+\\dfrac{dv(v+1)}{2}-\\dfrac{2v(v+1)(2v+1)}{3},\n  & w=2v+1.\n\\end{cases}\n$$\n\n当 $\\lfloor d/2\\rfloor<w\\le d$ 时，交换两个基向量给出对称关系 $D_w=D_{d-w}$。",
+      "title": "物理维数和键维数均为二的均匀矩阵乘积态的权空间维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030811-DE49-BinaryUniformMatrixProductStateWeightDimensions",
+  "review_scope": {
+    "boundary_cases": "Length one and the two endpoint weights are included. At even length the central weight is fixed by exchange, and at odd length the neighboring central weights exchange.",
+    "correspondence": {
+      "conclusion": "The complex dimension satisfies the appropriate parity formula at the smaller letter count after casting to the rational numbers.",
+      "correspondence": "The complex span is unchanged by Zariski closure. A diagonal spectral projection realizes the selected weight as restriction to words with the prescribed number of zeros.",
+      "definitions": "Definition 2.1 specifies the ordered trace coordinates, Section 2.2 defines the torus weight spaces, and Section 3.2 identifies the relevant coordinate projection.",
+      "hypotheses": "The length is a positive integer, the matrices range over all pairs of complex matrices of size two, and the weight lies between zero and the length.",
+      "reviewer": "site-review-FKaP8GiV_l24uMyvslsTHrE1iuas8S_J7CPmdA1ulpM",
+      "scope": "This target is the original authors’ independently numbered binary case of Question 2.9. Conjecture 3.8 on the same page specifies the total over all weights.",
+      "source_statement": "Conjecture 3.7 in Section 3.2 on page 9 asks for the individual weight dimensions of the binary bond-two span. Table 1 supplies exchange symmetry."
+    },
+    "dependencies": "The target imports Mathlib for matrices, lists, linear spans and finite dimension. The comparison uses the source trace map, torus action and exchange symmetry.",
+    "domains": "Lengths and counts are natural, entries and tensor coordinate spans are complex, and exact fractions in the equality are rational.",
+    "nonvacuity": "For all permitted lengths and weights a word of that weight exists, and the pair of identity matrices gives a nonzero value on it.",
+    "preparer": "site-publication-f986506c0c4e32152bb675415aecb9aafca80dbe",
+    "reviewer": "site-review-FKaP8GiV_l24uMyvslsTHrE1iuas8S_J7CPmdA1ulpM",
+    "source_sha256": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7",
+    "target_digest": "16d035536861eb81f9bb70b09ce32dc230de421fefb8cd081e351177fc595c80"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Claudia De Lazzari",
+      "Harshit J. Motwani",
+      "Tim Seynnaeve"
+    ],
+    "locator": "Section 3.2, Conjecture 3.7, page 9 of arXiv version 3. The numbered pages agree with the PDF pages. The weight notation is introduced in Section 3 and the symmetry is stated in Table 1 on page 10.",
+    "path": "README.md",
+    "prior_credit": "De Lazzari, Motwani, and Seynnaeve state the two weight formulas, compute Table 1, and prove the cases of weights zero through three in Section 4.2 over the indicated half of the weight range. Their Conjecture 3.8 records the resulting total dimension. Trureturing establishes a basis for the trace-coordinate space at each length. Its homogeneous basis elements give the individual weight counts by restriction to the prescribed letter counts.",
+    "revision": "f986506c0c4e32152bb675415aecb9aafca80dbe",
+    "sha256": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7"
+  },
+  "source_digest": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7",
+  "sources": {
+    "README.md": {
+      "sha256": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 0 < d → ∀ w : ℕ, w ≤ d →\n    let weightWords := { i : Fin d → Fin 2 // (List.ofFn i).count 0 = w }\n    let traceCoordinates (A : Fin 2 → Matrix (Fin 2) (Fin 2) ℂ)\n        (i : weightWords) : ℂ :=\n      ((List.ofFn fun k : Fin d => A (i.val k)).prod).trace\n    let smallerWeight := min w (d - w)\n    let v : ℚ := ((smallerWeight / 2 : ℕ) : ℚ)\n    let halfLength : ℚ := ((d / 2 : ℕ) : ℚ)\n    let length : ℚ := (d : ℚ)\n    (Module.finrank ℂ (Submodule.span ℂ (Set.range traceCoordinates)) : ℚ) =\n      if smallerWeight % 2 = 0 then\n        1 + length * (v - 1) * v / 2 - 2 * (v - 1) * v * (2 * v - 1) / 3 +\n          v * halfLength - 2 * v ^ 2 + v\n      else\n        1 + length * v * (v + 1) / 2 - 2 * v * (v + 1) * (2 * v + 1) / 3\n",
+    "state": "preparing",
+    "target_digest": "16d035536861eb81f9bb70b09ce32dc230de421fefb8cd081e351177fc595c80"
+  },
+  "target_id": "proposition"
+}
