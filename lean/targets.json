@@ -24,6 +24,30 @@
           "value": "当键维数与物理维数均为二时，这两个公式确定每个正长度下该复表示的特征标，并给出每种字母计数下线性独立的迹坐标数。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one and the two endpoint weights are included. At even length the central weight is fixed by exchange, and at odd length the neighboring central weights exchange.",
+        "correspondence": {
+          "conclusion": "The complex dimension satisfies the appropriate parity formula at the smaller letter count after casting to the rational numbers.",
+          "correspondence": "The complex span is unchanged by Zariski closure. A diagonal spectral projection realizes the selected weight as restriction to words with the prescribed number of zeros.",
+          "definitions": "Definition 2.1 specifies the ordered trace coordinates, Section 2.2 defines the torus weight spaces, and Section 3.2 identifies the relevant coordinate projection.",
+          "hypotheses": "The length is a positive integer, the matrices range over all pairs of complex matrices of size two, and the weight lies between zero and the length.",
+          "reviewer": "site-review-FKaP8GiV_l24uMyvslsTHrE1iuas8S_J7CPmdA1ulpM",
+          "scope": "This target is the original authors’ independently numbered binary case of Question 2.9. Conjecture 3.8 on the same page specifies the total over all weights.",
+          "source_statement": "Conjecture 3.7 in Section 3.2 on page 9 asks for the individual weight dimensions of the binary bond-two span. Table 1 supplies exchange symmetry."
+        },
+        "dependencies": "The target imports Mathlib for matrices, lists, linear spans and finite dimension. The comparison uses the source trace map, torus action and exchange symmetry.",
+        "domains": "Lengths and counts are natural, entries and tensor coordinate spans are complex, and exact fractions in the equality are rational.",
+        "evidence": {
+          "audit_sha256": "14ce698e1a50525271de55da02a380256b6413a77cc4d8feefd1cdb21e8f31cb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7367ac761705db4d0a2b7874bff5924b788bc95ce704359c1c3f1df196907e4a"
+        },
+        "nonvacuity": "For all permitted lengths and weights a word of that weight exists, and the pair of identity matrices gives a nonzero value on it.",
+        "preparer": "site-publication-f986506c0c4e32152bb675415aecb9aafca80dbe",
+        "reviewer": "site-review-FKaP8GiV_l24uMyvslsTHrE1iuas8S_J7CPmdA1ulpM",
+        "source_sha256": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7",
+        "target_digest": "16d035536861eb81f9bb70b09ce32dc230de421fefb8cd081e351177fc595c80"
+      },
       "source": {
         "authors": [
           "Claudia De Lazzari",
@@ -36,7 +60,7 @@
         "revision": "f986506c0c4e32152bb675415aecb9aafca80dbe",
         "sha256": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16d035536861eb81f9bb70b09ce32dc230de421fefb8cd081e351177fc595c80"
     }
   }

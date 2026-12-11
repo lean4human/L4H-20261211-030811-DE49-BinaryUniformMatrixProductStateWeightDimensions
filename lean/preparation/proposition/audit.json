@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both zero weight and full weight occur, and length one allows the two endpoint weights.",
+      "clause": "length-and-weights",
+      "conclusion": "The dimension equality is required separately at every permitted pair of length and weight.",
+      "definitions": "Section 3, page 7, labels the character with exponents given by the zero count and the one count.",
+      "dependencies": "The natural number encoding uses the paper’s positive site length and the allowable weights in the binary tensor power.",
+      "hypotheses": "The natural number types impose the lower bounds, and the explicit premises give positivity of length and the upper bound on weight.",
+      "nonvacuity": "For example length one is permitted, and for any allowed weight a word exists with the required number of zeros.",
+      "quantifiers": "The target is universal in the positive length and in every integer weight between zero and that length.",
+      "scope_and_credit": "This is the binary specialization explicitly studied in the authors’ Section 3 and fixed by Conjecture 3.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a one-site word the product has one matrix, and a constant word uses the same matrix at every site.",
+      "clause": "ordered-trace-parametrization",
+      "conclusion": "The coordinate map agrees with the coefficients in the source parametrization after restriction to the words of the chosen weight.",
+      "definitions": "The word is a function on the ordered sites with two letters, and its coordinate is the trace of the matrix product in site order.",
+      "dependencies": "The identification uses the standard tensor basis and the increasing site order of List.ofFn.",
+      "hypotheses": "Both dimensions are fixed to two, with arbitrary entries and no normalization condition on either matrix.",
+      "nonvacuity": "Two identity matrices are permitted and yield trace two on every word in the nonempty weight set.",
+      "quantifiers": "The argument to the trace tensor ranges over all pairs of complex square matrices of size two.",
+      "scope_and_credit": "De Lazzari, Motwani, and Seynnaeve give the ordered trace parametrization in Definition 2.1 and equation 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the endpoint weights the coordinate projection leaves precisely one constant-word coordinate.",
+      "clause": "weight-space-dimension",
+      "conclusion": "The complex dimension of the restricted image span equals the dimension of the source weight space and is then cast to the rationals.",
+      "definitions": "The tensor span of the parameter image equals that of its Zariski closure because a complex linear subspace is Zariski closed.",
+      "dependencies": "Polynomial spectral projection for the diagonal action with entries two and one preserves the span, and its image identifies with the coordinate restriction.",
+      "hypotheses": "Complex linearity and the diagonal action are inherited from the ambient tensor power, and no extra restriction on the matrix pair is needed.",
+      "nonvacuity": "Rescaling the first matrix by two preserves the span and gives pairwise distinct eigenvalues across the available weights.",
+      "quantifiers": "Membership in the source weight space imposes the character condition for every diagonal matrix with both diagonal entries nonzero.",
+      "scope_and_credit": "Section 2.2 gives the torus weight definition, and Section 3.2 identifies each weight space with the span of the corresponding trace tensor image.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At weight zero the rational factors containing the half-weight vanish and the branch gives one.",
+      "clause": "even-weight-formula",
+      "conclusion": "The signed even expression preserves the constant, both rational fractions, the floor term, and the final quadratic and linear terms.",
+      "definitions": "The half-length is the natural quotient of the length by two, interpreted in the rationals before evaluating the polynomial.",
+      "dependencies": "The half-weight is a natural quotient before coercion, and the subtraction and fractional terms are evaluated in the rationals.",
+      "hypotheses": "Remainder zero selects the even branch for the representative weight, and the ambient premises bound that representative by the half-length.",
+      "nonvacuity": "Weight zero exists at every positive length, and length four admits the positive even representative two.",
+      "quantifiers": "On the independent half of the weight range the branch applies to each even weight and its unique nonnegative half.",
+      "scope_and_credit": "This is the even line printed in Conjecture 3.7 on page 9 of the original authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the representative weight is one its quotient is zero and the dimension expression gives one.",
+      "clause": "odd-weight-formula",
+      "conclusion": "The odd branch preserves the constant and the two fractions with denominators two and three and the printed signs.",
+      "definitions": "The quotient by two gives the nonnegative integer parameter, and all arithmetic in the dimension expression is rational.",
+      "dependencies": "The cast of the natural quotient precedes arithmetic in the formula, so the fractions are exact and independent of natural division.",
+      "hypotheses": "A nonzero remainder modulo two for a natural number means remainder one, which is exactly the odd case.",
+      "nonvacuity": "Length two admits representative weight one, and length six admits representative weight three.",
+      "quantifiers": "For every odd representative weight the integer parameter is uniquely determined by expressing that weight as twice the parameter plus one.",
+      "scope_and_credit": "This is the odd line printed in Conjecture 3.7 on page 9, including its positive-length and binary context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At even length the middle weight is fixed, and at odd length the two neighboring middle weights form a pair.",
+      "clause": "exchange-symmetry",
+      "conclusion": "Permuting both letter labels in the coordinates and the two matrix inputs identifies the two complex spans and their dimensions.",
+      "definitions": "The smaller of the two letter counts is unchanged under exchanging letters and is at most the floor of half the length.",
+      "dependencies": "The exchange is an invertible coordinate relabeling and an invertible relabeling of the pair of arbitrary matrices.",
+      "hypotheses": "The weight bound ensures the natural subtraction is the ordinary complementary letter count.",
+      "nonvacuity": "Every positive length has a full-weight case, which exchanges with the existing zero-weight case.",
+      "quantifiers": "The equality covers the upper half by applying the formula to the reflected representative for each admissible weight.",
+      "scope_and_credit": "The exchange symmetry is stated in Table 1 on page 10. Its rows and summation conventions use representatives through the floor of half the length.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7367ac761705db4d0a2b7874bff5924b788bc95ce704359c1c3f1df196907e4a",
+  "repository": "lean4human/L4H-20261211-030811-DE49-BinaryUniformMatrixProductStateWeightDimensions",
+  "reviewer_operation": "site-review-FKaP8GiV_l24uMyvslsTHrE1iuas8S_J7CPmdA1ulpM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the positive length and all admissible weights, the unrestricted complex matrix pair, the ordered trace coordinates, the identification of the projected image span with the torus weight space, each of the two parity formulas, and the exchange that extends them to the upper half. The source’s Table 1 rows and sum rules fix the independent representatives through the floor of half the length despite the ceiling printed in the caption. The separate total-dimension formula occupies Conjecture 3.8 and is not an additional obligation of Conjecture 3.7.",
+  "source_digest": "2930ceea90df7a651c2147aaa49df77782dd680ffc060aab75ec6baa25eef2a7",
+  "target_id": "proposition"
+}
